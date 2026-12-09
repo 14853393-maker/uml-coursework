@@ -1,0 +1,27 @@
+@startuml
+autonumber
+actor Customer
+participant WebApp
+participant OrderService
+participant PaymentService
+participant EmailService
+
+Customer -> WebApp : Натиснути «Оплатити»
+WebApp -> OrderService : getOrder(orderId)
+activate OrderService
+OrderService --> WebApp : orderDetails(total)
+deactivate OrderService
+WebApp -> PaymentService : pay(orderId, total, cardToken)
+activate PaymentService
+PaymentService --> WebApp : paymentApproved(transactionId)
+deactivate PaymentService
+WebApp -> OrderService : markAsPaid(orderId)
+activate OrderService
+OrderService --> WebApp : orderPaid
+deactivate OrderService
+WebApp -> EmailService : sendReceipt(customerEmail, orderId)
+activate EmailService
+EmailService --> WebApp : receiptSent
+deactivate EmailService
+WebApp --> Customer : Показати успішну оплату
+@enduml

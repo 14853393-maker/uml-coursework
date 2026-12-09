@@ -1,0 +1,49 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Customer {
+  -customerId: int
+  -name: String
+  -email: String
+  +login(): Boolean
+  +placeOrder(): Order
+}
+class Product {
+  -productId: int
+  -name: String
+  -price: Decimal
+  +getPrice(): Decimal
+  +isAvailable(): Boolean
+}
+class Cart {
+  -cartId: int
+  -createdAt: Date
+  -total: Decimal
+  +addProduct(product: Product): void
+  +calculateTotal(): Decimal
+}
+class Order {
+  -orderId: int
+  -status: String
+  -total: Decimal
+  +create(): void
+  +confirm(): void
+}
+class OrderItem {
+  -quantity: int
+  -unitPrice: Decimal
+  +getSubtotal(): Decimal
+}
+class Payment {
+  -paymentId: int
+  -amount: Decimal
+  -status: String
+  +process(): Boolean
+  +refund(): Boolean
+}
+Customer "1" -- "0..1" Cart : association
+Customer "1" -- "0..*" Order : association
+Cart "1" o-- "0..*" Product : aggregation / містить
+Order "1" *-- "1..*" OrderItem : composition
+OrderItem "*" --> "1" Product : association
+Order "1" *-- "0..1" Payment : composition
+@enduml

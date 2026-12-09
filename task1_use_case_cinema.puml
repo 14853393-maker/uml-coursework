@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+actor "Клієнт" as Client
+actor "Адміністратор" as Admin
+
+rectangle "Система бронювання квитків у кінотеатрі" {
+  usecase "Увійти в систему" as UC_Login
+  usecase "Переглянути сеанси" as UC_Show
+  usecase "Забронювати квиток" as UC_Book
+  usecase "Оплатити квиток" as UC_Pay
+  usecase "Перевірити картку" as UC_Check
+  usecase "Скасувати бронювання" as UC_Cancel
+  usecase "Керувати сеансами" as UC_Manage
+}
+Client --> UC_Login
+Client --> UC_Show
+Client --> UC_Book
+Client --> UC_Pay
+Client --> UC_Cancel
+Admin --> UC_Login
+Admin --> UC_Manage
+UC_Book .> UC_Login : <<include>>
+UC_Pay .> UC_Check : <<include>>
+UC_Cancel .> UC_Login : <<include>>
+UC_Pay .> UC_Book : <<extend>>
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+autonumber
+actor User
+participant WebApp
+participant OrderService
+participant PaymentService
+participant EmailService
+
+User -> WebApp : Вибрати товар
+WebApp -> OrderService : createOrder(product)
+activate OrderService
+OrderService --> WebApp : orderCreated(orderId, total)
+deactivate OrderService
+WebApp -> PaymentService : processPayment(orderId, total)
+activate PaymentService
+PaymentService --> WebApp : paymentConfirmed(transactionId)
+deactivate PaymentService
+WebApp -> OrderService : confirmOrder(orderId)
+activate OrderService
+OrderService --> WebApp : orderConfirmed
+deactivate OrderService
+WebApp -> EmailService : sendConfirmation(email, orderId)
+activate EmailService
+EmailService --> WebApp : emailSent
+deactivate EmailService
+WebApp --> User : Показати підтвердження замовлення
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+skinparam componentStyle uml2
+actor "Користувач" as User
+component "Web Client" as Web
+component "Backend API" as API
+database "Database" as DB
+component "Payment Service" as Pay
+component "Notification Service" as Notify
+
+User --> Web : Інтерфейс користувача
+Web --> API : REST/HTTPS\n«IOrderAPI»
+API --> DB : SQL\n«IDataRepository»
+API --> Pay : HTTPS\n«IPayment»
+Pay --> API : payment result\n«IPaymentResult»
+API --> Notify : HTTPS\n«INotification»
+Notify --> API : delivery status\n«INotificationStatus»
+API --> Web : JSON response
+@enduml

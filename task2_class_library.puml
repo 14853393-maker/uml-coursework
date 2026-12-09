@@ -1,0 +1,38 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Book {
+  -isbn: String
+  -title: String
+  -available: Boolean
+  +isAvailable(): Boolean
+  +markAsIssued(): void
+}
+class Reader {
+  -readerId: int
+  -fullName: String
+  -email: String
+  +borrowBook(book: Book): Loan
+  +returnBook(loan: Loan): void
+}
+class Loan {
+  -loanId: int
+  -issueDate: Date
+  -dueDate: Date
+  +closeLoan(): void
+  +isOverdue(): Boolean
+}
+class Librarian {
+  -employeeId: int
+  -name: String
+  -email: String
+  +addBook(book: Book): void
+  +removeBook(book: Book): void
+}
+Reader "1" -- "0..*" Loan : association / оформлює
+Book "1" -- "0..*" Loan : association / видається
+Librarian "1" o-- "0..*" Book : aggregation / керує каталогом
+note bottom of Loan
+  Один читач може мати багато записів видачі.
+  Кожен запис видачі стосується однієї книги.
+end note
+@enduml

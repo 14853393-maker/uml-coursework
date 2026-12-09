@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+actor "Покупець" as Buyer
+actor "Платіжний сервіс" as Payment
+rectangle "Онлайн-магазин" {
+  usecase "Переглянути каталог" as Browse
+  usecase "Додати товар у кошик" as Cart
+  usecase "Оформити замовлення" as Checkout
+  usecase "Увійти / зареєструватися" as Auth
+  usecase "Оплатити замовлення" as Pay
+  usecase "Перевірити платіж" as Verify
+  usecase "Отримати підтвердження" as Confirm
+}
+Buyer --> Browse
+Buyer --> Cart
+Buyer --> Checkout
+Buyer --> Auth
+Buyer --> Pay
+Payment --> Verify
+Checkout .> Auth : <<include>>
+Checkout .> Cart : <<include>>
+Pay .> Verify : <<include>>
+Confirm .> Pay : <<extend>>
+Buyer --> Confirm
+@enduml
