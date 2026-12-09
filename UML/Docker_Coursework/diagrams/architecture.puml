@@ -1,0 +1,11 @@
+@startuml
+left to right direction
+skinparam componentStyle uml2
+component "Frontend\nNginx + HTML\nContainer: frontend\nHost port: 8080" as FE
+component "Backend API\nPython + Flask\nContainer: backend\nHost port: 5000" as BE
+database "Database\nPostgreSQL 16\nContainer: db\nTCP: 5432 (internal)" as DB
+component "Redis Cache\nRedis 7\nContainer: redis\nTCP: 6379 (internal)" as RC
+FE --> BE : HTTP / JSON :5000
+BE --> DB : TCP / SQL :5432
+BE --> RC : TCP / Redis protocol :6379
+@enduml
